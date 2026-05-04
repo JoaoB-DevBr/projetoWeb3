@@ -50,13 +50,15 @@ const produtos = [
     {nome:"Teclado Gamer", preco:200,emPromocao:true},
     {nome:"Mouse Gamer", preco:150,emPromocao:false},
     {nome:"Monitor", preco:1300,emPromocao:true},
-    {nome:"MousePad", preco:50,emPromocao:true},
+    {nome:"MousePad", preco:50,emPromocao:false},
 ];
 
 console.log(produtos)
-const container=document.getElementById("lista-produtos")
+const container = document.getElementById("lista-produtos")
+const mostrarTotal = document.getElementById("resultado-total")
 
 function produtosCard(lista){
+     mostrarTotal.innerHTML="";
     const htmlProdutos= lista.map(item => `
         <div class="card">
             <h3>${item.nome}</h3>
@@ -67,8 +69,23 @@ function produtosCard(lista){
 
         container.innerHTML=htmlProdutos;
 }
-produtosCard(produtos);
+// produtosCard(produtos);
 
+//FILTER - CRIA UMA NOVA LISTA APENAS COM O QUE PESQUISAR
+
+function filtrarPromocoes(){
+    const promocionais = produtos.filter(item => item.emPromocao);
+    produtosCard(promocionais);
+}
+
+//REDUCE - Reduz o array em um unico valor(soma dos preços)
+
+function calcularTotal(){
+    const total = produtos.reduce((acumulador, item)=>{
+        return acumulador + item.preco;
+    },0);
+    mostrarTotal.innerText = `Valor Total R$ ${total}`;
+}
 
 
 
